@@ -56,9 +56,26 @@ fi
 
 echo "[3/8] Checking provisioning profile"
 
-security cms -D \
+echo "SIGN SCRIPT V3"
+echo "Checking provisioning profile"
+
+wc -c < "$tmp/profile.mobileprovision"
+shasum -a 256 "$tmp/profile.mobileprovision"
+
+if ! security cms -D \
     -i "$tmp/profile.mobileprovision" \
-    > "$tmp/profile.plist"
+    > "$tmp/profile.plist"; then
+
+    echo "Trying OpenSSL CMS decoder"
+
+    openssl cms -verify \
+        -inform DER \
+        -in "$tmp/profile.mobileprovision" \
+        -noverify \
+        -out "$tmp/profile.plist"
+fi
+
+echo "Profile decoded successfully"
 
 python3 - "$tmp" <<'PY'
 import plistlib
