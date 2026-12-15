@@ -1,0 +1,13 @@
+{
+  "appId": "app.peach1025.ursamajor9745",
+  "appName": "抽象大乱斗",
+  "webDir": "www",
+  "server": {
+    "url": "https://game.crz1.com.cn/",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#101b30"
+  }
+}
